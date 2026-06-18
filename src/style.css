@@ -1,0 +1,277 @@
+/* ============================================================
+   Floating Fish — UI styling
+   A minimal glassy overlay so the 3D scene stays the star.
+   ============================================================ */
+
+:root {
+  --ui-bg: rgba(18, 22, 28, 0.55);
+  --ui-border: rgba(255, 255, 255, 0.12);
+  --ui-fg: rgba(244, 247, 250, 0.96);
+  --ui-fg-dim: rgba(244, 247, 250, 0.6);
+  --ui-accent: #ffd27a;
+  --ui-accent-2: #7ad7ff;
+  --ui-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0e13;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  color: var(--ui-fg);
+  overscroll-behavior: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ---------- Loading screen ---------- */
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #243140, #0b0e13 70%);
+  z-index: 50;
+  transition: opacity 0.8s ease;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--ui-fg-dim);
+}
+
+#loading span {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+#loading.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
+/* ---------- Control panel ---------- */
+#ui {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 248px;
+  max-width: calc(100vw - 36px);
+  padding: 16px 16px 18px;
+  border-radius: 16px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-shadow);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  user-select: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+#ui.collapsed {
+  transform: translateX(calc(100% + 18px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ui-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.ui-title .emoji {
+  font-size: 18px;
+}
+
+.ui-subtitle {
+  margin-top: -8px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ui-fg-dim);
+}
+
+.ui-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ui-row label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+  color: var(--ui-fg);
+}
+
+.ui-row label .val {
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--ui-accent);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.25);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: none;
+  border-radius: 50%;
+  background: var(--ui-accent);
+}
+
+/* Toggle button row */
+.ui-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ui-btn {
+  flex: 1 1 auto;
+  min-width: 70px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ui-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ui-fg);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.08s ease;
+}
+
+.ui-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ui-btn:active {
+  transform: scale(0.96);
+}
+
+.ui-btn.active {
+  background: linear-gradient(135deg, rgba(255, 210, 122, 0.28), rgba(122, 215, 255, 0.22));
+  border-color: rgba(255, 210, 122, 0.55);
+  color: #fff;
+}
+
+.ui-hint {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--ui-fg-dim);
+}
+
+/* Floating help / credit chip at bottom-left */
+#hud {
+  position: fixed;
+  left: 16px;
+  bottom: 14px;
+  z-index: 15;
+  font-size: 11px;
+  color: var(--ui-fg-dim);
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  padding: 7px 11px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+  max-width: 60vw;
+}
+
+#hud kbd {
+  font-family: var(--font);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+}
+
+/* Panel show/hide tab (visible when collapsed) */
+#panel-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 21;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-size: 18px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#panel-toggle.show {
+  display: flex;
+}
+
+@media (max-width: 520px) {
+  #ui {
+    width: calc(100vw - 24px);
+    right: 12px;
+    top: 12px;
+  }
+  #hud {
+    font-size: 10px;
+  }
+}

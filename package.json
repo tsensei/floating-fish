@@ -1,0 +1,27 @@
+{
+  "name": "floating-fish",
+  "version": "1.0.0",
+  "description": "A 3D tribute to the levitating-gourami meme — a procedurally-built giant gourami that hovers and swims in mid-air, casting its shadow on the ground below. Built with Three.js.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "3d",
+    "fish",
+    "meme",
+    "procedural"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
